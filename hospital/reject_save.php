@@ -1,0 +1,62 @@
+<head>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<?php 
+
+include_once "header.php";
+include_once "../db_connection.php";
+?>
+
+<?php
+$_SESSION['reject_message'] = "Your Request Has Been Rejected";
+$id = $_GET['id'];
+$query = "SELECT * FROM pat_apt WHERE id = '{$id}'";
+$sql = mysqli_query($conn, $query);
+if(mysqli_num_rows($sql)>0){
+    while($data = mysqli_fetch_assoc($sql)){
+        ?>
+<section class="appointment-area ptb-100">
+<div class="container">
+<div class="section-title">
+
+<h2>Save Appointment</h2>
+</div>
+<div class="appointment-form">
+<form action="phpcode.php" method="POST">
+<div class="row">
+<div class="col-lg-6 col-md-6">
+<div class="form-group">
+<input id="create-username" name="id" hidden value="<?php echo $data['id']  ?>" type="text" placeholder="name"/>
+<label> Name</label>
+<input type="text" class="form-control" readonly required name="name" value="<?php echo $data['name'] ?>">
+</div>
+</div>
+<div class="col-lg-6 col-md-6">
+<div class="form-group">
+<label> Email</label>
+<input type="email" class="form-control" readonly required name="email" value="<?php echo $data['email'] ?>">
+</div>
+</div>
+
+<div class="col-lg-12 col-md-6">
+<div class="form-group">
+<label style="text-align: center;">Message</label>
+<input style="text-align: center;" type="text" class="form-control" readonly required name="message" value="<?php echo $_SESSION['reject_message'] ?>">
+</div>
+</div>
+
+
+<div class="col-lg-12 col-md-12">
+<button  type="submit" name="reject_submit" class="default-btn"><i class="flaticon-plane"></i>Save</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<?php
+    }
+}
+?>
+<?php include_once "footer.php" ?>
